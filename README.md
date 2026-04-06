@@ -38,11 +38,87 @@ Telegram/User
 
 ## Giai đoạn hiện tại
 
-Hiện project mới đang là **architectural scaffold**, chưa phải feature-complete bot.
+Hiện repo đã có **MVP HTTP chạy được** trên file-based state local. Chưa phải production-ready bot, nhưng đã usable để demo end-to-end flow cơ bản.
 
-Nó tồn tại để:
-- chốt đúng cấu trúc
-- tách đúng boundary với OpenClaw
-- tạo nền cho các phase implementation tiếp theo
+MVP hiện hỗ trợ:
+- tạo workspace mới
+- đọc workspace snapshot
+- cập nhật wedding profile
+- lấy summary theo planner persona
+- lấy onboarding next step
+- đọc danh sách planner personas
 
-# wedding-planner-bot
+## Chạy local
+
+```bash
+npm install
+npm run dev
+```
+
+Server mặc định chạy ở `http://localhost:8791`.
+
+## API MVP
+
+### Health
+
+```bash
+curl http://localhost:8791/health
+```
+
+### List personas
+
+```bash
+curl http://localhost:8791/personas
+```
+
+### Create workspace
+
+```bash
+curl -X POST http://localhost:8791/workspaces \
+  -H 'content-type: application/json' \
+  -d '{
+    "ownerUserId": "boss-001",
+    "title": "Đám cưới của tụi mình"
+  }'
+```
+
+### Get workspace snapshot
+
+```bash
+curl http://localhost:8791/workspaces/<workspaceId>
+```
+
+### Update wedding profile
+
+```bash
+curl -X PATCH http://localhost:8791/workspaces/<workspaceId>/profile \
+  -H 'content-type: application/json' \
+  -d '{
+    "city": "Hà Nội",
+    "eventMonth": "2026-11",
+    "datePrecision": "month-only",
+    "budgetTarget": 300000000,
+    "budgetCurrency": "VND",
+    "guestTarget": 250
+  }'
+```
+
+### Get summary
+
+```bash
+curl 'http://localhost:8791/workspaces/<workspaceId>/summary?personaId=modern'
+```
+
+### Get onboarding step
+
+```bash
+curl http://localhost:8791/workspaces/<workspaceId>/onboarding
+```
+
+## Gợi ý bước tiếp theo
+
+Sau MVP này, phase kế tiếp nên là:
+- nối OpenClaw tool layer vào các endpoint/use case này
+- thêm participant + checklist + budget breakdown
+- thêm validation/rules nghiệp vụ sâu hơn
+- thêm tests và projection/read models rõ hơn
