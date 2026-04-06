@@ -115,10 +115,75 @@ curl 'http://localhost:8791/workspaces/<workspaceId>/summary?personaId=modern'
 curl http://localhost:8791/workspaces/<workspaceId>/onboarding
 ```
 
+## OpenClaw bridge thật
+
+Repo hiện đã có bridge HTTP để OpenClaw gọi trực tiếp như domain backend.
+
+### Môi trường
+
+```bash
+cp .env.example .env
+```
+
+Cần set ít nhất:
+
+```bash
+OPENCLAW_SHARED_TOKEN=change-me
+```
+
+### Bridge endpoints cho OpenClaw
+
+Tất cả endpoint bridge dùng header:
+
+```text
+x-openclaw-token: <OPENCLAW_SHARED_TOKEN>
+```
+
+Các endpoint chính:
+
+- `GET /openclaw/health`
+- `GET /openclaw/tools`
+- `POST /openclaw/ensure-workspace`
+- `POST /openclaw/bind-session`
+- `GET /openclaw/session/:sessionKey/workspace`
+- `POST /openclaw/session/update-profile`
+- `POST /openclaw/session/get-summary`
+- `GET /openclaw/policies/memory`
+- `POST /openclaw/reminders/sync`
+- `GET /openclaw/reminders`
+- `GET /openclaw/personas/:personaId/prompt-policy`
+
+### Flow tích hợp mục tiêu
+
+```text
+User
+  -> OpenClaw session
+  -> OpenClaw tool/http bridge
+  -> wedding-planner-bot /openclaw/*
+  -> canonical state (file-based)
+  -> OpenClaw trả lời lại user
+```
+
+### Flow tối thiểu để dùng thật
+
+1. OpenClaw gọi `POST /openclaw/ensure-workspace`
+2. backend tạo hoặc lấy workspace đã bind với `sessionKey`
+3. OpenClaw gọi `POST /openclaw/session/update-profile`
+4. OpenClaw gọi `POST /openclaw/session/get-summary`
+5. nếu cần reminder thì sync qua `/openclaw/reminders/sync`
+
+### Client helper trong code
+
+Repo có sẵn helper:
+
+- `src/infrastructure/integrations/openclaw/http-client.ts`
+
+Đây là client mỏng để một OpenClaw plugin/tool wrapper tương lai gọi backend này ổn định hơn.
+
 ## Gợi ý bước tiếp theo
 
-Sau MVP này, phase kế tiếp nên là:
-- nối OpenClaw tool layer vào các endpoint/use case này
+Sau phase bridge này, phase kế tiếp nên là:
+- tạo OpenClaw plugin/tool wrapper thật sự gọi `http-client.ts`
 - thêm participant + checklist + budget breakdown
 - thêm validation/rules nghiệp vụ sâu hơn
 - thêm tests và projection/read models rõ hơn
