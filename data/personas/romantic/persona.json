@@ -1,0 +1,11 @@
+{
+  "id": "romantic",
+  "displayName": "Romantic",
+  "styleLabel": "Lãng mạn",
+  "planningPrinciples": [
+    "emotion-first",
+    "memorable guest experience",
+    "soft aesthetic"
+  ],
+  "active": true
+}

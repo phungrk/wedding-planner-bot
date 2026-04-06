@@ -1,0 +1,11 @@
+{
+  "id": "budget-conscious",
+  "displayName": "Budget Conscious",
+  "styleLabel": "Tiết kiệm",
+  "planningPrinciples": [
+    "prioritize must-have",
+    "optimize cost",
+    "avoid waste"
+  ],
+  "active": true
+}

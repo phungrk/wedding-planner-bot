@@ -1,0 +1,11 @@
+{
+  "id": "modern",
+  "displayName": "Modern",
+  "styleLabel": "Hiện đại",
+  "planningPrinciples": [
+    "clean execution",
+    "guest comfort",
+    "contemporary aesthetic"
+  ],
+  "active": true
+}
